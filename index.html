@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aniversario — Julián & Sophia</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="nav-left">♥ Nosotros</div>
+      <div class="top-links">Home · Historia · Galería · Contacto</div>
+      <div>
+        <button id="dark-toggle" class="btn ghost" aria-pressed="false" title="Alternar modo oscuro">🌙</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-bg" style="background-image:url('assets/IMG-20250716-WA0001.jpg')">
+      <div class="hero-layers" aria-hidden="true">
+        <div class="hero-layer" data-depth="0.06"></div>
+        <div class="hero-layer" data-depth="0.12"></div>
+        <div class="hero-layer" data-depth="0.24"></div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-card">
+          <div class="hero-badge">Aniversario</div>
+          <h1 id="couple-name"><span class="accent">Julián & Sophia</span></h1>
+          <p class="date" id="anniv-date">17 de septiembre, 2025</p>
+          <p class="subtitle">Celebrando nuestro aniversario — gracias por cada momento juntos.</p>
+          <div class="hero-controls">
+            <nav class="hero-actions"><a href="#gallery" class="btn">Ver galería</a> <a href="#messages" class="btn ghost">Dejar mensaje</a></nav>
+            <div class="media-controls">
+              <button id="music-toggle" class="btn ghost" aria-pressed="false">▶ Reproducir música</button>
+              <label for="music-volume" class="sr-only">Volumen</label>
+              <input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.8" title="Volumen" />
+              <button id="music-mute" class="btn ghost" aria-pressed="false">🔈</button>
+              <div id="counter" aria-live="polite" class="counter">Cuenta: <span id="counter-days">0</span> días</div>
+            </div>
+          </div>
+        </div>
+        <!-- Decorative floating hearts -->
+        <div class="hero-hearts" aria-hidden="true">
+          <svg class="heart h1" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7-4.35-9.25-6.15C-0.03 12.4 1 8 4.5 6.5 6.3 5.6 8.2 6.1 9 7.4 9.8 6.1 11.7 5.6 13.5 6.5c3.5 1.5 4.5 5.9 1.75 8.35C19 16.65 12 21 12 21z"/></svg>
+          <svg class="heart h2" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7-4.35-9.25-6.15C-0.03 12.4 1 8 4.5 6.5 6.3 5.6 8.2 6.1 9 7.4 9.8 6.1 11.7 5.6 13.5 6.5c3.5 1.5 4.5 5.9 1.75 8.35C19 16.65 12 21 12 21z"/></svg>
+          <svg class="heart h3" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7-4.35-9.25-6.15C-0.03 12.4 1 8 4.5 6.5 6.3 5.6 8.2 6.1 9 7.4 9.8 6.1 11.7 5.6 13.5 6.5c3.5 1.5 4.5 5.9 1.75 8.35C19 16.65 12 21 12 21z"/></svg>
+        </div>
+      </div>
+      <div id="confetti" aria-hidden="true"></div>
+      <svg class="hero-deco" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0,120 C200,200 600,40 800,120 L800,200 L0,200 Z" fill="rgba(214,106,159,0.06)"></path></svg>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="reveal">
+      <h2>Nuestra Historia</h2>
+  <p id="story">Hoy celebramos nuestro aniversario: amor, aventuras, aprendizajes y sueños compartidos. Cada día contigo es un regalo, una oportunidad para crecer y para amarte más. Gracias por tu compañía, tu risa, tu apoyo y por ser mi rabanito favorito. ¡Vamos por muchos meses y años más, mi amorcito!</p>
+
+      <h3>Cómo me enamoré de ti</h3>
+      <p>Recuerdo cuando me coqueteabas y me tocabas la mano; me ponías tan nervioso que no podía ni hablar. Cuando te conocí realmente, descubrí a una persona tierna, cariñosa, atenta, amable y friki. Desde entonces, mis ojos solo están para ti.</p>
+    </section>
+
+    <section id="timeline" class="reveal">
+      <h2>Cronología</h2>
+      <div class="timeline-controls">
+        <form id="timeline-form" class="timeline-form">
+          <input type="text" id="ev-raw" placeholder="Entrada rápida: 2025-09-17: Un día especial... (o deja vacío para usar campos separados)" style="flex:1 1 100%" />
+          <input type="date" id="ev-date" required />
+          <input type="text" id="ev-title" placeholder="Título del evento" required />
+          <input type="text" id="ev-location" placeholder="Lugar (opcional)" />
+          <textarea id="ev-desc" rows="2" placeholder="Descripción breve..."></textarea>
+          <div class="form-actions">
+            <button type="submit" class="btn">Agregar evento</button>
+            <button type="button" id="timeline-export" class="btn ghost">Exportar cronología</button>
+            <input id="timeline-import-file" type="file" accept="application/json" style="display:inline-block;margin-left:8px" />
+            <button type="button" id="timeline-import-btn" class="btn ghost">Importar cronología</button>
+            <button type="button" id="play-movie" class="btn">▶ Reproducir película</button>
+          </div>
+        </form>
+      </div>
+      <div class="timeline-cards" id="timeline-list" aria-live="polite">
+        <!-- Eventos cargados dinámicamente -->
+      </div>
+    </section>
+
+    <!-- Altar de recuerdos removido por solicitud del autor -->
+
+    <section id="gallery" class="reveal">
+      <h2>Galería</h2>
+      <div class="gallery-grid">
+  <a class="photo" href="assets/GALERIA (1).jpg" data-caption="Recuerdo 1" title="Recuerdo 1" aria-label="Recuerdo 1" style="background-image:url('assets/GALERIA (1).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (15).jpg" data-caption="Recuerdo 2" title="Recuerdo 2" aria-label="Recuerdo 2" style="background-image:url('assets/GALERIA (15).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (16).jpg" data-caption="Recuerdo 3" title="Recuerdo 3" aria-label="Recuerdo 3" style="background-image:url('assets/GALERIA (16).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (17).jpg" data-caption="Recuerdo 4" title="Recuerdo 4" aria-label="Recuerdo 4" style="background-image:url('assets/GALERIA (17).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (18).jpg" data-caption="Recuerdo 5" title="Recuerdo 5" aria-label="Recuerdo 5" style="background-image:url('assets/GALERIA (18).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (19).jpg" data-caption="Recuerdo 6" title="Recuerdo 6" aria-label="Recuerdo 6" style="background-image:url('assets/GALERIA (19).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (20).jpg" data-caption="Recuerdo 7" title="Recuerdo 7" aria-label="Recuerdo 7" style="background-image:url('assets/GALERIA (20).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (21).jpg" data-caption="Recuerdo 8" title="Recuerdo 8" aria-label="Recuerdo 8" style="background-image:url('assets/GALERIA (21).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (22).jpg" data-caption="Recuerdo 9" title="Recuerdo 9" aria-label="Recuerdo 9" style="background-image:url('assets/GALERIA (22).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (23).jpg" data-caption="Recuerdo 10" title="Recuerdo 10" aria-label="Recuerdo 10" style="background-image:url('assets/GALERIA (23).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (24).jpg" data-caption="Recuerdo 11" title="Recuerdo 11" aria-label="Recuerdo 11" style="background-image:url('assets/GALERIA (24).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (25).jpg" data-caption="Recuerdo 12" title="Recuerdo 12" aria-label="Recuerdo 12" style="background-image:url('assets/GALERIA (25).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (26).jpg" data-caption="Recuerdo 13" title="Recuerdo 13" aria-label="Recuerdo 13" style="background-image:url('assets/GALERIA (26).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (27).jpg" data-caption="Recuerdo 14" title="Recuerdo 14" aria-label="Recuerdo 14" style="background-image:url('assets/GALERIA (27).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (28).jpg" data-caption="Recuerdo 15" title="Recuerdo 15" aria-label="Recuerdo 15" style="background-image:url('assets/GALERIA (28).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (29).jpg" data-caption="Recuerdo 16" title="Recuerdo 16" aria-label="Recuerdo 16" style="background-image:url('assets/GALERIA (29).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (30).jpg" data-caption="Recuerdo 17" title="Recuerdo 17" aria-label="Recuerdo 17" style="background-image:url('assets/GALERIA (30).jpg')"></a>
+  <a class="photo" href="assets/GALERIA (31).jpg" data-caption="Recuerdo 18" title="Recuerdo 18" aria-label="Recuerdo 18" style="background-image:url('assets/GALERIA (31).jpg')"></a>
+      </div>
+    </section>
+
+    <section id="gustos" class="reveal">
+      <h2>Tus gustos te representan</h2>
+      <p class="section-desc">Los gustos me mostraron el tipo de persona que es, un ser maravilloso.</p>
+      <div class="altar-grid">
+        <!-- Imágenes de gustos (sin etiquetas de nombre) -->
+        <div class="altar-item"><img loading="lazy" src="assets/GUSTOS (1).jpeg" alt="Gustos 1"></div>
+        <div class="altar-item"><img loading="lazy" src="assets/GUSTOS (1).jpg" alt="Gustos 1"></div>
+        <div class="altar-item"><img loading="lazy" src="assets/GUSTOS (1).png" alt="Gustos 1"></div>
+        <div class="altar-item"><img loading="lazy" src="assets/GUSTOS (1).webp" alt="Gustos 1"></div>
+        <div class="altar-item"><img loading="lazy" src="assets/GUSTOS (2).jpeg" alt="Gustos 2"></div>
+        <div class="altar-item"><img loading="lazy" src="assets/GUSTOS (2).png" alt="Gustos 2"></div>
+        <div class="altar-item"><img loading="lazy" src="assets/GUSTOS (3).jpeg" alt="Gustos 3"></div>
+        <div class="altar-item"><img loading="lazy" src="assets/GUSTOS (4).jpeg" alt="Gustos 4"></div>
+      </div>
+    </section>
+
+    <section id="carta" class="reveal carta-section">
+      <h2>Mi carta para ti</h2>
+      <div class="carta-card">
+        <div class="carta-actions">
+          <button id="print-letter" class="btn">Imprimir carta</button>
+        </div>
+        <p class="lead">Mi amor,</p>
+        <p>Te amo con mi vida entera. Eres mi aire para respirar, la luz de mis ojos y el amor de mi vida. Cada pensamiento mío vuelve a ti como el mar vuelve a la orilla: inevitable, sereno y eterno.</p>
+        <p>Cada día a tu lado me enseña que el amor verdadero no es una emoción efímera sino una decisión continua: elegirte, cuidarte, reír y también sostenerte en los días nublados. Tu risa es mi melodía favorita y tu abrazo, el lugar donde todo tiene sentido.</p>
+        <p>Me derrito con la ternura de tus gestos, con la forma en que me miras y con la paciencia con la que construimos nuestros sueños. Contigo aprendí a ser más valiente, más honesto y más presente; eres mi refugio y mi impulso a la vez.</p>
+        <p>No existe palabra suficientemente grande para describir lo agradecido que estoy por compartir la vida contigo. Prometo honrarte, cuidarte y amarte en las pequeñas cosas y en las grandes decisiones. Prometo celebrar tus logros y sostenerte cuando tambalees.</p>
+        <p>Hoy y siempre quiero que sepas que eres mi prioridad, mi compañera, mi cómplice y mi hogar. Todo lo que soy y todo lo que seré tiene sentido porque estás en él.</p>
+        <p class="closing">Con todo mi amor,</p>
+        <p class="signature">— Julián</p>
+      </div>
+    </section>
+
+    <!-- Sección 'Ideas y detalles' eliminada según solicitud -->
+
+    <section id="messages" class="reveal">
+      <h2>Mensajes</h2>
+      <div id="messages-list">
+        <article class="message" data-id="sample-1">
+          <p>Feliz primer aniversario — que sean muchos más.</p>
+          <footer>— Tu persona</footer>
+          <div class="message-reactions" aria-label="Reacciones">
+            <button class="reaction-btn" data-reaction="heart" title="Me encanta">❤ <span class="reaction-count">3</span></button>
+            <button class="reaction-btn" data-reaction="star" title="Favorito">★ <span class="reaction-count">1</span></button>
+          </div>
+        </article>
+      </div>
+      <form id="message-form">
+        <label for="msg-input">Enviar un mensaje:</label>
+        <textarea id="msg-input" rows="3" placeholder="Escribe algo bonito..."></textarea>
+        <button type="submit" class="btn">Enviar</button>
+      </form>
+      <div class="message-actions">
+        <button id="export-messages" class="btn">Exportar mensajes</button>
+        <button id="clear-messages" class="btn ghost">Borrar mensajes</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+  <p>Hecho con ♥ por Julián & Sophia · 17 de julio de 2025</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Cerrar">×</button>
+    <img class="lb-image" src="" alt="" />
+    <p class="lb-caption"></p>
+    <a id="lb-download" class="btn" href="#" download>Descargar</a>
+  </div>
+
+  <!-- Movie modal / canvas -->
+  <div id="movie-modal" class="lightbox" aria-hidden="true" style="display:none;align-items:center;justify-content:center;z-index:10001">
+    <button class="lb-close" id="movie-close" aria-label="Cerrar película">×</button>
+    <div style="max-width:90vw;max-height:85vh;background:transparent;padding:12px;">
+      <canvas id="movie-canvas" width="1280" height="720" style="width:100%;height:auto;border-radius:8px;box-shadow:0 14px 60px rgba(0,0,0,0.5)"></canvas>
+      <div id="movie-subtitles" style="text-align:center;color:#fff;margin-top:8px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,0.6)"></div>
+      <div id="movie-record-controls" style="margin-top:10px;display:flex;gap:8px;flex-direction:column;align-items:center">
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="record-start" class="btn">● Grabar</button>
+          <button id="record-stop" class="btn ghost" disabled>■ Detener</button>
+          <a id="record-download" class="btn" style="display:none" href="#" download="memoria.webm">Descargar</a>
+          <div id="record-status" style="color:#fff;font-weight:600;opacity:0.9"></div>
+        </div>
+        <div id="movie-controls-extra" style="display:flex;gap:10px;align-items:center;margin-top:8px">
+          <label for="movie-speed" style="color:#fff;font-weight:600">Velocidad</label>
+          <select id="movie-speed" aria-label="Velocidad de reproducción">
+            <option value="0.6">0.6x</option>
+            <option value="0.8">0.8x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+          <div style="width:260px;margin-left:12px">
+            <div id="movie-progress" style="height:8px;background:rgba(255,255,255,0.12);border-radius:99px;overflow:hidden">
+              <div id="movie-progress-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#ffd400,#ff2d95);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bg-music" src="assets/The Mortician's Daughter.mp3" preload="none"></audio>
+  <script src="js/script.js"></script>
+</body>
+</html>

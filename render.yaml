@@ -1,0 +1,12 @@
+# Render static site configuration for the anniversary site
+# When connecting this repository in Render, Render will use these settings.
+# Optional: uncomment and set `repo` if you want Render to auto-create the service.
+static_sites:
+  - name: aniversario-julian-sophia
+    # repo: https://github.com/<username>/<repo>
+    branch: main
+    buildCommand: ""  # no build step (plain HTML/CSS/JS)
+    publishPath: '.'    # publish repository root
+    env: static
+    plan: free
+    pullRequestPreviews: true
